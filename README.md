@@ -15,6 +15,16 @@ Web luyện thi **Aptis General** (Hội đồng Anh) cho học viên: đủ 5 p
 - **Writing**: đếm từ theo yêu cầu từng phần, bài mẫu, nút gửi bài cho thầy.
 - **Speaking**: máy đọc câu hỏi, đếm giờ chuẩn bị, tự ghi âm đúng thời lượng thi thật, nghe lại và so với câu trả lời mẫu (bản ghi chỉ nằm trên máy học viên).
 - Bài làm tự lưu trên máy; lịch sử điểm ở trang chủ.
+- **Đăng nhập Google** (nút ở thanh menu, dùng chung tài khoản với web IELTS/TOEIC): bài làm, điểm, lịch sử tự đồng bộ lên tài khoản; ngày luyện Aptis được tính vào chuỗi ngày học và điểm tuần.
+
+## Tài khoản & theo dõi của thầy
+- `shared/tai-khoan.js` (gắn ở mọi trang, ngay sau `skin.js`):
+  - tải `acc.js` chung ở trang chủ `mangomint1805.github.io/acc.js` (đăng nhập Google + đồng bộ Firestore `users/{uid}`; acc.js đồng bộ các khoá `aptis.*`), vẽ nút tài khoản cạnh nút Phong cách;
+  - đếm ngày học vào `mt.act` mỗi khi `aptis.hist`, `aptis.spk.*`, `vocab.cards` đổi (như ui.js của TOEIC/IELTS);
+  - khối "đang online / lịch sử xem trang" chép từ cuối `ui.js` của web TOEIC, ghi vào Realtime Database `online/aptis`, `who/aptis`, `log/aptis`. Firebase cần luật cho 3 nhánh này: xem `firebase/them-luat-aptis.txt` ở repo `mangomint1805.github.io`.
+  - Trang làm bài (`test.html`) đặt `window.MEXAM` để acc.js không tự tải lại trang giữa lúc làm bài.
+- Đã đăng nhập thì kết quả gửi Google Sheet kèm `email`, để `gv.html` nối bài với tài khoản.
+- Thầy xem ở `mangomint1805.github.io/gv.html`: bộ lọc Web có Aptis (tab Kết quả & bài làm), cột Aptis R / L trong bảng Tiến độ (đọc `aptis.hist` qua `progress.js`), tab 🧩 Aptis ở Truy cập web.
 
 ## Kết quả gửi về Google Sheet
 Dùng chung Apps Script với web IELTS (`cam/apps-script/Code.gs`, `kind: 'cam20'`): bài trắc nghiệm vào tab kết quả với tên đề `Aptis · Practice Test N`, bài Writing vào tab Writing. Link ở `shared/config.js` (để trống thì không gửi). Họ tên dùng chung với web IELTS (`cam20.name`) nếu học viên chưa nhập.
@@ -29,6 +39,7 @@ de-2026.html           đề trọng điểm 2026 (chủ đề hay ra + Writing 
 tai-lieu.html          tài liệu ôn thi (chỉ dẫn link, dữ liệu ở data/tai-lieu.js)
 cap-nhat.html/.js      trang "Có gì mới" (thêm mục mới vào ĐẦU cap-nhat.js)
 shared/aptis.js, .css  phần chạy + giao diện dùng chung
+shared/tai-khoan.js    đăng nhập Google (acc.js chung), đếm ngày học, đang online / lịch sử xem trang
 shared/config.js       link Apps Script
 shared/credits.js      nguồn ảnh Speaking (Openverse, giấy phép CC)
 tests/tN.js            dữ liệu đề (định dạng: tests/SCHEMA.md; kiểm tra: node tests/check.js tests/tN.js)

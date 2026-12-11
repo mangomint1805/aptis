@@ -1,5 +1,11 @@
 /* Trang "Có gì mới". Thêm mục mới vào ĐẦU danh sách: id = ngày YYYY-MM-DD (cùng ngày thêm b, c…), date = DD/MM/YYYY. */
 window.APTIS_NEWS = [
+  { id: '2026-12-12', date: '12/12/2026', title: 'Đăng nhập Google để lưu tiến độ', items: [
+    'Bấm nút "Đăng nhập" ở thanh trên cùng để đăng nhập bằng Google, dùng chung tài khoản với web IELTS và TOEIC.',
+    'Đã đăng nhập thì bài làm, điểm và lịch sử luyện Aptis tự lưu vào tài khoản: đổi máy hay đổi điện thoại vẫn còn nguyên.',
+    'Ngày nào luyện Aptis cũng được tính vào chuỗi ngày học và điểm tuần trong trang Hồ sơ, giống web IELTS và TOEIC.',
+    'Kết quả gửi cho thầy được gắn với tài khoản, nên thầy theo dõi tiến độ và nhận xét chính xác hơn.'
+  ] },
   { id: '2026-12-11e', date: '11/12/2026', title: '10 đề luyện, luyện từng Part, đề trọng điểm 2026', items: [
     'Thêm 7 đề luyện mới (Practice Test 4–10), nâng tổng số lên 10 đề đủ 5 phần. Chủ đề bám theo những chủ đề thí sinh hay gặp năm 2026: phim ảnh, quán cà phê mới, trò chơi tuổi thơ, lễ hội âm nhạc, tuần làm việc 4 ngày, camera an ninh…',
     'Trang mới "Luyện từng Part": phần nào yếu thì luyện riêng phần đó (Grammar, Vocabulary, từng Part Reading, Listening, Writing, Speaking), có cách làm và mẹo ngắn cho từng Part.',

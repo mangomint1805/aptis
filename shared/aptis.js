@@ -293,6 +293,7 @@
   function send(body) {
     var url = (window.APTIS_CFG || {}).SCRIPT_URL; if (!url) return;
     var w = who(); body.kind = 'cam20'; body.name = w.name; body.lop = w.lop; body.test = 'Aptis · ' + T.title; body.submittedAt = new Date().toISOString(); body.userAgent = navigator.userAgent;
+    var acc = J('mt.acc', null); if (acc && acc.email) body.email = String(acc.email).slice(0, 120); /* đã đăng nhập Google: thầy nối bài với tài khoản trong gv.html */
     try { fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).catch(function () {}); } catch (e) {}
   }
   function submit(auto) {
