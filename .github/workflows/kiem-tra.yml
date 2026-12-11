@@ -1,0 +1,15 @@
+name: kiem-tra
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Kiểm tra dữ liệu đề và file JS
+        run: |
+          for f in tests/t*.js; do node tests/check.js "$f"; done
+          for f in shared/*.js cap-nhat.js tests/list.js; do node --check "$f"; done
+      - name: Kiểm tra đủ file audio / ảnh
+        run: node tools/check-files.js

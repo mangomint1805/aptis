@@ -1,0 +1,43 @@
+# Aptis · Luyện thi cùng Minto English
+
+Web luyện thi **Aptis General** (Hội đồng Anh) cho học viên: đủ 5 phần Grammar & Vocabulary, Reading, Listening, Writing, Speaking.
+
+**Trang chủ:** https://mangomint1805.github.io/aptis/
+
+## Học viên dùng được gì
+- **3 đề luyện** tự soạn theo đúng cấu trúc Aptis (không phải đề chính thức của British Council).
+- **Luyện tập**: không giới hạn giờ, nghe lại thoải mái, chỉnh tốc độ audio 0.75x / 1x / 1.25x.
+- **Thi thử**: đếm ngược đúng giờ thi (Core 25′, Reading 35′, Listening 40′, Writing 50′), hết giờ tự nộp; mỗi đoạn Listening nghe tối đa 2 lần.
+- **Chấm ngay** phần trắc nghiệm: điểm thang 0–50, bậc CEFR ước tính, đáp án + giải thích tiếng Việt từng câu, lời thoại Listening.
+- **Writing**: đếm từ theo yêu cầu từng phần, bài mẫu, nút gửi bài cho thầy.
+- **Speaking**: máy đọc câu hỏi, đếm giờ chuẩn bị, tự ghi âm đúng thời lượng thi thật, nghe lại và so với câu trả lời mẫu (bản ghi chỉ nằm trên máy học viên).
+- Bài làm tự lưu trên máy; lịch sử điểm ở trang chủ.
+
+## Kết quả gửi về Google Sheet
+Dùng chung Apps Script với web IELTS (`cam/apps-script/Code.gs`, `kind: 'cam20'`): bài trắc nghiệm vào tab kết quả với tên đề `Aptis · Practice Test N`, bài Writing vào tab Writing. Link ở `shared/config.js` (để trống thì không gửi). Họ tên dùng chung với web IELTS (`cam20.name`) nếu học viên chưa nhập.
+
+## Cấu trúc thư mục
+```
+index.html             trang chủ: nhập tên, chọn chế độ, chọn đề / kỹ năng, lịch sử
+test.html              trang làm bài: test.html?t=t1&s=core|reading|listening|writing|speaking[&thi=1]
+huong-dan.html         cấu trúc đề & mẹo từng phần
+cap-nhat.html/.js      trang "Có gì mới" (thêm mục mới vào ĐẦU cap-nhat.js)
+shared/aptis.js, .css  phần chạy + giao diện dùng chung
+shared/config.js       link Apps Script
+shared/credits.js      nguồn ảnh Speaking (Openverse, giấy phép CC)
+tests/tN.js            dữ liệu đề (định dạng: tests/SCHEMA.md; kiểm tra: node tests/check.js tests/tN.js)
+tests/list.js          danh sách đề ở trang chủ
+audio/tN/              l1-01..13, l2-1..4, l3, l4-1..2 (Listening), s1-1..s4-1 (câu hỏi Speaking)
+img/tN/                ảnh Speaking s2, s3a, s3b, s4 (.webp 800×600)
+tools/make_audio.py    tạo audio bằng Kokoro TTS (chỉ tạo lại đoạn có lời thoại đổi)
+tools/find_img.py      tìm ảnh CC qua Openverse, lưu webp và ghi nguồn
+tools/check-files.js   kiểm tra đủ audio / ảnh (chạy trong GitHub Actions)
+```
+
+## Thêm đề mới
+1. Viết `tests/t4.js` theo `tests/SCHEMA.md`, chạy `node tests/check.js tests/t4.js` tới khi OK.
+2. `python3 tools/make_audio.py <thư_mục_model_kokoro> t4` (cần `kokoro-v1.0.onnx`, `voices-v1.0.bin`, ffmpeg).
+3. Ảnh: `python3 tools/find_img.py search "<từ khoá>" <thư_mục_tạm>` → xem `sheet.jpg` → `python3 tools/find_img.py pick <thư_mục_tạm> <số> t4/s2` (tương tự s3a, s3b, s4).
+4. Thêm một dòng vào `tests/list.js`, thêm mục vào `cap-nhat.js`.
+
+GitHub Pages: Settings → Pages → Branch `main`, folder `/ (root)`.

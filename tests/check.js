@@ -1,0 +1,24 @@
+// node tests/check.js tests/t1.js  → kiểm tra cấu trúc đề
+const fs = require('fs'), f = process.argv[2]; let T; global.APTIS = { add: t => T = t };
+eval(fs.readFileSync(f, 'utf8'));
+const E = []; const ok = (c, m) => { if (!c) E.push(m); };
+const V = 'bf_emma bf_isabella bf_alice bf_lily bm_george bm_lewis bm_daniel bm_fable af_heart af_bella af_sarah am_michael am_adam am_eric'.split(' ');
+const scr = (s, w) => { ok(Array.isArray(s) && s.length, w + ': script trống'); (s || []).forEach((l, i) => { ok(V.includes(l[0]), w + ' lượt ' + i + ' giọng lạ ' + l[0]); ok(typeof l[1] === 'string' && l[1].trim(), w + ' lượt ' + i + ' rỗng'); }); };
+const mc = (x, w, n) => { ok(x.o && x.o.length === n, w + ': cần ' + n + ' lựa chọn'); ok(Number.isInteger(x.a) && x.a >= 0 && x.a < n, w + ': a sai'); ok(x.ex, w + ': thiếu ex'); ok(new Set(x.o).size === x.o.length, w + ': lựa chọn trùng'); };
+ok(T && T.id && T.title, 'thiếu id/title');
+ok(T.grammar.length === 25, 'grammar cần 25 câu'); T.grammar.forEach((x, i) => { mc(x, 'grammar ' + (i + 1), 3); ok(/___/.test(x.q), 'grammar ' + (i + 1) + ' thiếu ___'); });
+ok(T.vocab.length === 5, 'vocab cần 5 nhóm'); T.vocab.forEach((g, i) => { const w = 'vocab ' + (i + 1); ok(g.prompts.length === 5 && g.a.length === 5 && g.ex.length === 5, w + ': cần 5 prompts/a/ex'); ok(g.options.length === 10 && new Set(g.options).size === 10, w + ': cần 10 options khác nhau'); ok(new Set(g.a).size === 5 && g.a.every(a => a >= 0 && a < 10), w + ': a sai/trùng'); if (g.type === 'sentence') g.prompts.forEach((p, j) => ok((p.match(/___/g) || []).length === 1, w + ' câu ' + (j + 1) + ' cần đúng một ___')); });
+const R = T.reading; ok(R.p1.gaps.length === 5, 'reading p1 cần 5 gaps'); for (let i = 1; i <= 5; i++) ok(R.p1.text.includes('[' + i + ']'), 'reading p1 thiếu [' + i + ']'); R.p1.gaps.forEach((g, i) => mc(g, 'reading p1 gap ' + (i + 1), 3));
+ok(R.p2.length === 2, 'reading p2 cần 2 bài'); R.p2.forEach((p, i) => { ok(p.first && p.sents.length === 5 && p.ex, 'reading p2 bài ' + (i + 1) + ' cần first + 5 sents + ex'); });
+ok(R.p3.people.length === 4 && R.p3.items.length === 7, 'reading p3 cần 4 người, 7 câu'); ok(new Set(R.p3.items.map(x => x.a)).size === 4, 'reading p3: mỗi người phải là đáp án ít nhất 1 lần'); R.p3.items.forEach((x, i) => ok(x.a >= 0 && x.a < 4 && x.ex, 'reading p3 câu ' + (i + 1)));
+ok(R.p4.paras.length === 7 && R.p4.headings.length === 8 && R.p4.a.length === 7 && R.p4.ex.length === 7, 'reading p4 cần 7 đoạn, 8 tiêu đề, 7 đáp án/ex'); ok(new Set(R.p4.a).size === 7, 'reading p4 đáp án trùng');
+const L = T.listening; ok(L.p1.length === 13, 'listening p1 cần 13 câu'); L.p1.forEach((x, i) => { mc(x, 'listening p1 câu ' + (i + 1), 3); scr(x.script, 'listening p1 câu ' + (i + 1)); });
+ok(L.p2.options.length === 6 && L.p2.speakers.length === 4, 'listening p2 cần 6 options, 4 người'); ok(new Set(L.p2.speakers.map(s => s.a)).size === 4, 'listening p2 đáp án trùng'); L.p2.speakers.forEach((s, i) => { scr(s.script, 'listening p2 người ' + (i + 1)); ok(s.ex, 'listening p2 thiếu ex'); });
+scr(L.p3.script, 'listening p3'); ok(L.p3.items.length === 4 && L.p3.items.every(x => ['M', 'W', 'B'].includes(x.a) && x.ex), 'listening p3 cần 4 câu a=M/W/B');
+ok(L.p4.length === 2, 'listening p4 cần 2 bài'); L.p4.forEach((p, i) => { scr(p.script, 'listening p4 bài ' + (i + 1)); ok(p.qs.length === 2, 'listening p4 cần 2 câu'); p.qs.forEach((q, j) => mc(q, 'listening p4 bài ' + (i + 1) + ' câu ' + (j + 1), 3)); });
+const W = T.writing; ok(W.p1.qs.length === 5 && W.p1.samples.length === 5, 'writing p1'); ok(W.p2.q && W.p2.sample, 'writing p2'); ok(W.p3.qs.length === 3 && W.p3.samples.length === 3, 'writing p3'); ok(W.p4.email && W.p4.informal.sample && W.p4.formal.sample, 'writing p4');
+const wc = s => s.trim().split(/\s+/).length; ok(wc(W.p4.formal.sample) >= 115 && wc(W.p4.formal.sample) <= 160, 'writing p4 formal sample ' + wc(W.p4.formal.sample) + ' từ');
+const S = T.speaking; ok(S.p1.qs.length === 3, 'speaking p1'); ok(S.p2.img && S.p2.qs.length === 3, 'speaking p2'); ok(S.p3.imgs.length === 2 && S.p3.qs.length === 3, 'speaking p3'); ok(S.p4.img && S.p4.qs.length === 3 && S.p4.sample, 'speaking p4');
+const cnt = a => a.reduce((m, x) => (m[x] = (m[x] || 0) + 1, m), {}); console.log('Phân bố đáp án grammar', cnt(T.grammar.map(x => x.a)), 'listening p1', cnt(L.p1.map(x => x.a)));
+console.log(E.length ? 'LỖI:\n- ' + E.join('\n- ') : 'OK ' + f);
+process.exit(E.length ? 1 : 0);
