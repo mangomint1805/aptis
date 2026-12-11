@@ -1,5 +1,9 @@
 /* Trang "Có gì mới". Thêm mục mới vào ĐẦU danh sách: id = ngày YYYY-MM-DD (cùng ngày thêm b, c…), date = DD/MM/YYYY. */
 window.APTIS_NEWS = [
+  { id: '2026-12-11-phongcach', date: '11/12/2026', title: 'Đổi phong cách giống các web khác', items: [
+    'Có thêm 3 phong cách như các web Minto English khác: Hành baro, Thiên thần, Băng hoại. Bấm nút tròn nhiều màu ở thanh trên cùng để đổi.',
+    'Đã chọn phong cách ở web IELTS, TOEIC hay Bài học thì vào đây cũng tự đổi theo.'
+  ] },
   { id: '2026-12-11c', date: '11/12/2026', title: 'Câu hỏi hay gặp và giao diện mới', items: [
     'Trang mới "Câu hỏi hay gặp": hơn 60 câu Speaking và Writing hay ra trong đề Aptis, mỗi câu có bài mẫu ngắn dễ học và nút 🔊 nghe đọc.',
     'Writing Part 2 có đếm số từ của bài mẫu để em canh đúng 20–30 từ.',
