@@ -51,8 +51,8 @@ footer{margin:40px 0 calc(32px + env(safe-area-inset-bottom,0px));font-size:13.5
   <header class="hero">
     <p class="kicker">Minto English · Aptis General</p>
     <h1>Luyện thi Aptis</h1>
-    <p>Đề luyện đủ 5 phần như thi thật: Grammar &amp; Vocabulary, Reading, Listening, Writing, Speaking. Phần trắc nghiệm tự chấm và có giải thích tiếng Việt; Writing gửi bài cho thầy; Speaking ghi âm để tự nghe lại.</p>
-    <div class="links"><a class="btn alt sm" href="huong-dan.html">📘 Cấu trúc đề &amp; mẹo</a><a class="btn alt sm" href="cau-hoi.html">💬 Câu hỏi hay gặp</a><a class="btn alt sm" href="cap-nhat.html">✨ Có gì mới</a></div>
+    <p>10 đề luyện đủ 5 phần như thi thật: Grammar &amp; Vocabulary, Reading, Listening, Writing, Speaking. Phần trắc nghiệm tự chấm và có giải thích tiếng Việt; Writing gửi bài cho thầy; Speaking ghi âm để tự nghe lại.</p>
+    <div class="links"><a class="btn alt sm" href="luyen-part.html">🎯 Luyện từng Part</a><a class="btn alt sm" href="de-2026.html">🔥 Đề trọng điểm 2026</a><a class="btn alt sm" href="huong-dan.html">📘 Cấu trúc đề &amp; mẹo</a><a class="btn alt sm" href="cau-hoi.html">💬 Câu hỏi hay gặp</a><a class="btn alt sm" href="tai-lieu.html">📂 Tài liệu ôn thi</a><a class="btn alt sm" href="cap-nhat.html">✨ Có gì mới</a></div>
   </header>
 
   <form class="me" id="me" onsubmit="return false">
@@ -90,6 +90,7 @@ footer{margin:40px 0 calc(32px + env(safe-area-inset-bottom,0px));font-size:13.5
       <a class="btn alt sm" href="https://www.britishcouncil.org/exam/aptis/prepare-general" target="_blank" rel="noopener">📝 Đề demo Aptis General ↗</a>
       <a class="btn alt sm" href="https://www.britishcouncil.org/exam/aptis/practice-materials" target="_blank" rel="noopener">📚 Tài liệu luyện tập ↗</a>
       <a class="btn alt sm" href="https://britishcouncil.org/free-aptis-preparation-videos" target="_blank" rel="noopener">🎬 Video hướng dẫn ↗</a>
+      <a class="btn sm" href="tai-lieu.html">📂 Xem thêm tài liệu ôn thi</a>
     </div>
   </section>
 
@@ -100,7 +101,7 @@ footer{margin:40px 0 calc(32px + env(safe-area-inset-bottom,0px));font-size:13.5
 
   <footer>Đề luyện do Minto English tự soạn theo cấu trúc Aptis General, không phải đề chính thức của British Council.</footer>
 </main>
-<script src="tests/list.js?v=1"></script>
+<script src="tests/list.js?v=2"></script>
 <script>
 (function(){
   function J(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -111,7 +112,7 @@ footer{margin:40px 0 calc(32px + env(safe-area-inset-bottom,0px));font-size:13.5
   [nm,lp].forEach(function(i){i.oninput=function(){S('aptis.name',nm.value.trim());S('aptis.lop',lp.value.trim());ok.textContent='Đã lưu ✔';clearTimeout(tmo);tmo=setTimeout(function(){ok.textContent=''},1500)}});
   var SK=[['core','Grammar & Vocab','25 phút · 50 câu'],['reading','Reading','35 phút · 4 phần'],['listening','Listening','~40 phút · 25 câu'],['writing','Writing','50 phút · 4 phần'],['speaking','Speaking','~12 phút · 4 phần']];
   var H=J('aptis.hist',[]),M=J('aptis.mode',0);
-  function last(t,s){for(var i=H.length-1;i>=0;i--){var r=H[i];if(r.t===t&&r.s===s)return r}return null}
+  function last(t,s){for(var i=H.length-1;i>=0;i--){var r=H[i];if(r.t===t&&r.s===s&&!r.p)return r}return null}
   function paint(){
     [].forEach.call(document.querySelectorAll('.mode button'),function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-m')===M))});
     document.getElementById('mnote').textContent=M?'Thi thử: đếm ngược đúng giờ thi, hết giờ tự nộp; mỗi đoạn Listening chỉ nghe tối đa 2 lần.':'Luyện tập: không giới hạn giờ, nghe lại bao nhiêu lần cũng được, chỉnh tốc độ audio.';
@@ -125,7 +126,7 @@ footer{margin:40px 0 calc(32px + env(safe-area-inset-bottom,0px));font-size:13.5
   paint();
   var NM={core:'Grammar & Vocab',reading:'Reading',listening:'Listening',writing:'Writing'},TT={};(window.APTIS_LIST||[]).forEach(function(t){TT[t.id]=t.title});
   var rows=H.slice(-12).reverse();
-  if(rows.length){document.getElementById('lichsu').hidden=false;document.getElementById('hist').innerHTML=rows.map(function(r){var d=new Date(r.at);return '<li><span>'+esc(TT[r.t]||r.t)+' · '+(NM[r.s]||r.s)+(r.thi?' (thi thử)':'')+'<br><small class="muted">'+d.getDate()+'/'+(d.getMonth()+1)+' '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)+'</small></span><span>'+(r.sc!=null?r.sc+'/50'+(r.lv?' · '+r.lv:''):r.words?r.words+' từ':'')+'</span></li>'}).join('')}
+  if(rows.length){document.getElementById('lichsu').hidden=false;document.getElementById('hist').innerHTML=rows.map(function(r){var d=new Date(r.at);return '<li><span>'+esc(TT[r.t]||r.t)+' · '+(NM[r.s]||r.s)+(r.p?' · '+({g:'chỉ Grammar',v:'chỉ Vocabulary'}[r.p]||'Part '+r.p.slice(1)):'')+(r.thi?' (thi thử)':'')+'<br><small class="muted">'+d.getDate()+'/'+(d.getMonth()+1)+' '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)+'</small></span><span>'+(r.p&&r.tot?r.got+'/'+r.tot+' câu':r.sc!=null?r.sc+'/50'+(r.lv?' · '+r.lv:''):r.words?r.words+' từ':'')+'</span></li>'}).join('')}
 })();
 </script>
 </body></html>

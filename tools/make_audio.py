@@ -16,9 +16,12 @@ def say(lines, out, gap=0.55):
         s, sr = K.create(t, voice=v, speed=0.95, lang='en-gb' if v.startswith('b') else 'en-us')
         parts += [s, np.zeros(int(sr * gap), dtype=s.dtype)]
     pad = np.zeros(int(sr * 0.4), dtype=parts[0].dtype)
-    with tempfile.NamedTemporaryFile(suffix='.wav') as w:
-        sf.write(w.name, np.concatenate([pad] + parts), sr)
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', w.name, '-ac', '1', '-b:a', '64k', out], check=True)
+    fd, wav = tempfile.mkstemp(suffix='.wav'); os.close(fd)  # Windows không mở lại được NamedTemporaryFile đang mở
+    try:
+        sf.write(wav, np.concatenate([pad] + parts), sr)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-ac', '1', '-b:a', '64k', out], check=True)
+    finally:
+        os.remove(wav)
 
 for tid in sys.argv[2:]:
     T = json.loads(subprocess.check_output(['node', os.path.join(ROOT, 'tools/dump.js'), os.path.join(ROOT, 'tests', tid + '.js')]))

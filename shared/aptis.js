@@ -6,7 +6,16 @@
   var SKILLS = { core: 'Grammar & Vocabulary', reading: 'Reading', listening: 'Listening', writing: 'Writing', speaking: 'Speaking' };
   var MINUTES = { core: 25, reading: 35, listening: 40, writing: 50, speaking: 12 };
   if (!SKILLS[SK]) SK = 'core';
-  var T, AKEY = 'aptis.ans.' + TID + '.' + SK, ANS = J(AKEY, {}), DONE = false, t0 = Date.now(), main = document.getElementById('main');
+  /* &p=: luyện riêng một Part (g, v, r1–r4, l1–l4, w1–w4, s1–s4); chỉ ở chế độ luyện tập */
+  var PN = { g: 'Grammar', v: 'Vocabulary', r1: 'Reading Part 1', r2: 'Reading Part 2', r3: 'Reading Part 3', r4: 'Reading Part 4',
+    l1: 'Listening Part 1', l2: 'Listening Part 2', l3: 'Listening Part 3', l4: 'Listening Part 4',
+    w1: 'Writing Part 1', w2: 'Writing Part 2', w3: 'Writing Part 3', w4: 'Writing Part 4',
+    s1: 'Speaking Part 1', s2: 'Speaking Part 2', s3: 'Speaking Part 3', s4: 'Speaking Part 4' };
+  var PP = (Q.get('p') || '').toLowerCase();
+  if (!PN[PP] || { core: 'gv', reading: 'r', listening: 'l', writing: 'w', speaking: 's' }[SK].indexOf(PP.charAt(0)) < 0) PP = '';
+  if (PP) EXAM = false;
+  function has(k) { return !PP || PP === k; }
+  var T, AKEY = 'aptis.ans.' + TID + '.' + SK + (PP ? '.' + PP : ''), ANS = J(AKEY, {}), DONE = false, t0 = Date.now(), main = document.getElementById('main');
   var L = 'ABCDEFGHIJ';
 
   function J(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -72,10 +81,10 @@
 
   /* ---------- CORE ---------- */
   function renderCore() {
-    var h = part('Grammar', 'Chọn từ / cụm từ đúng để hoàn thành câu (25 câu).', T.grammar.map(function (x, i) {
+    var h = !has('g') ? '' : part('Grammar', 'Chọn từ / cụm từ đúng để hoàn thành câu (25 câu).', T.grammar.map(function (x, i) {
       return '<div class="card" data-item="g' + i + '"><p class="q"><span class="qn">' + (i + 1) + '</span><span>' + blank(x.q) + '</span></p>' + radios('g' + i, x.o) + exBox('') + '</div>';
     }).join(''));
-    T.vocab.forEach(function (g, k) {
+    (has('v') ? T.vocab : []).forEach(function (g, k) {
       h += part('Vocabulary ' + (k + 1), g.instr, '<div class="card">' + g.prompts.map(function (p, i) {
         var n = 'v' + k + '_' + i;
         return '<div class="pair' + (g.type === 'sentence' || g.type === 'definition' ? ' long' : '') + '" data-item="' + n + '"><span class="pw"><span class="qn">' + (26 + k * 5 + i) + '</span>' + blank(p) + '</span>' + sel(n, g.options) + exBox('') + '</div>';
@@ -85,9 +94,9 @@
   }
   function gradeCore() {
     var parts = [['Grammar', 0, 0]], vparts = [['Vocabulary', 0, 0]];
-    T.grammar.forEach(function (x, i) { var n = 'g' + i, ok = ANS[n] === x.a; parts[0][1] += ok; parts[0][2]++; mark(n, ok, '<b>Đáp án: ' + esc(x.o[x.a]) + '.</b> ' + esc(x.ex), x.a); });
-    T.vocab.forEach(function (g, k) { g.prompts.forEach(function (p, i) { var n = 'v' + k + '_' + i, ok = ANS[n] === g.a[i]; vparts[0][1] += ok; vparts[0][2]++; mark(n, ok, '<b>Đáp án: ' + esc(g.options[g.a[i]]) + '.</b> ' + esc(g.ex[i])); }); });
-    return parts.concat(vparts);
+    (has('g') ? T.grammar : []).forEach(function (x, i) { var n = 'g' + i, ok = ANS[n] === x.a; parts[0][1] += ok; parts[0][2]++; mark(n, ok, '<b>Đáp án: ' + esc(x.o[x.a]) + '.</b> ' + esc(x.ex), x.a); });
+    (has('v') ? T.vocab : []).forEach(function (g, k) { g.prompts.forEach(function (p, i) { var n = 'v' + k + '_' + i, ok = ANS[n] === g.a[i]; vparts[0][1] += ok; vparts[0][2]++; mark(n, ok, '<b>Đáp án: ' + esc(g.options[g.a[i]]) + '.</b> ' + esc(g.ex[i])); }); });
+    return parts.concat(vparts).filter(function (p) { return p[2]; });
   }
 
   /* ---------- READING ---------- */
@@ -99,15 +108,15 @@
   function renderReading() {
     var R = T.reading, h = '';
     var txt = esc(R.p1.text).replace(/\[(\d)\]/g, function (m, d) { var i = d - 1, g = R.p1.gaps[i]; return g ? '<span data-item="r1_' + i + '" class="gap">' + sel('r1_' + i, g.o, String(d)) + '</span>' : m; });
-    h += part('Part 1 · Sentence comprehension', R.p1.title, '<div class="card passage">' + txt + '</div><div class="card exs hide">' + R.p1.gaps.map(function (g, i) { return '<p data-ex="r1_' + i + '"></p>'; }).join('') + '</div>');
-    R.p2.forEach(function (p, k) {
+    if (has('r1')) h += part('Part 1 · Sentence comprehension', R.p1.title, '<div class="card passage">' + txt + '</div><div class="card exs hide">' + R.p1.gaps.map(function (g, i) { return '<p data-ex="r1_' + i + '"></p>'; }).join('') + '</div>');
+    (has('r2') ? R.p2 : []).forEach(function (p, k) {
       var ord = shuffleOrder(k, p.sents.length);
       h += part('Part 2 · Text cohesion ' + (k + 1), p.title, '<p class="muted"><b>' + esc(p.topic || '') + '</b> — bấm ▲ ▼ để đưa câu lên / xuống.</p><div class="order" data-k="' + k + '"><div class="sent fixed"><span class="qn">1</span><span class="tx">' + esc(p.first) + '</span></div>' +
         ord.map(function (si, pos) { return sentHtml(p, si, pos); }).join('') + '</div>' + exBox(''));
     });
-    h += part('Part 3 · Opinion matching', R.p3.title, R.p3.people.map(function (p, i) { return '<div class="person"><b>' + L[i] + '. ' + esc(p.name) + '</b>' + esc(p.text) + '</div>'; }).join('') +
+    if (has('r3')) h += part('Part 3 · Opinion matching', R.p3.title, R.p3.people.map(function (p, i) { return '<div class="person"><b>' + L[i] + '. ' + esc(p.name) + '</b>' + esc(p.text) + '</div>'; }).join('') +
       '<div class="card">' + R.p3.items.map(function (x, i) { var n = 'r3_' + i; return '<div class="pair long" data-item="' + n + '"><span class="pw"><span class="qn">' + (i + 1) + '</span>' + esc(x.q) + '</span>' + sel(n, R.p3.people.map(function (p) { return p.name; }), 'chọn người', L) + exBox('') + '</div>'; }).join('') + '</div>');
-    h += part('Part 4 · Long text comprehension', R.p4.title, '<div class="card"><b>' + esc(R.p4.topic || '') + '</b><p class="muted" style="margin:4px 0 8px">Các tiêu đề:</p><ol class="heads">' + R.p4.headings.map(function (x, i) { return '<li>' + L[i] + '. ' + esc(x) + '</li>'; }).join('') + '</ol></div>' +
+    if (has('r4')) h += part('Part 4 · Long text comprehension', R.p4.title, '<div class="card"><b>' + esc(R.p4.topic || '') + '</b><p class="muted" style="margin:4px 0 8px">Các tiêu đề:</p><ol class="heads">' + R.p4.headings.map(function (x, i) { return '<li>' + L[i] + '. ' + esc(x) + '</li>'; }).join('') + '</ol></div>' +
       R.p4.paras.map(function (p, i) { var n = 'r4_' + i; return '<div class="card para" data-item="' + n + '"><div class="ph"><span class="qn">' + (i + 1) + '</span>' + sel(n, R.p4.headings, 'chọn tiêu đề', L) + '</div><div>' + esc(p) + '</div>' + exBox('') + '</div>'; }).join(''));
     return h;
   }
@@ -130,32 +139,32 @@
   }
   function gradeReading() {
     var R = T.reading, out = [['Part 1', 0, 5], ['Part 2', 0, 0], ['Part 3', 0, 7], ['Part 4', 0, 7]];
-    R.p1.gaps.forEach(function (g, i) { var n = 'r1_' + i, ok = ANS[n] === g.a; out[0][1] += ok; mark(n, ok); var e = document.querySelector('[data-ex="' + n + '"]'); e.innerHTML = '<span class="qn">' + (i + 1) + '</span><b>' + esc(g.o[g.a]) + '</b> ' + (ok ? '<span class="tag ok">Đúng</span>' : '<span class="tag bad">Sai</span>') + ' — ' + esc(g.ex); });
-    document.querySelector('.exs').classList.remove('hide');
-    R.p2.forEach(function (p, k) {
+    (has('r1') ? R.p1.gaps : []).forEach(function (g, i) { var n = 'r1_' + i, ok = ANS[n] === g.a; out[0][1] += ok; mark(n, ok); var e = document.querySelector('[data-ex="' + n + '"]'); e.innerHTML = '<span class="qn">' + (i + 1) + '</span><b>' + esc(g.o[g.a]) + '</b> ' + (ok ? '<span class="tag ok">Đúng</span>' : '<span class="tag bad">Sai</span>') + ' — ' + esc(g.ex); });
+    if (has('r1')) document.querySelector('.exs').classList.remove('hide');
+    (has('r2') ? R.p2 : []).forEach(function (p, k) {
       var a = ANS['r2_' + k], box = document.querySelector('.order[data-k="' + k + '"]'), got = 0;
       a.forEach(function (si, pos) { var ok = si === pos; got += ok; box.querySelector('.sent[data-si="' + si + '"]').classList.add(ok ? 'ok-mark' : 'bad-mark'); });
       out[1][1] += got; out[1][2] += a.length; box._paint();
       var ex = box.parentNode.querySelector('.ex'); ex.innerHTML = '<b>Thứ tự đúng (' + got + '/' + a.length + ' câu đúng vị trí):</b><br>1. ' + esc(p.first) + '<br>' + p.sents.map(function (s, i) { return (i + 2) + '. ' + esc(s); }).join('<br>') + '<br><br>' + esc(p.ex);
       ex.parentNode.classList.add('done');
     });
-    R.p3.items.forEach(function (x, i) { var n = 'r3_' + i, ok = ANS[n] === x.a; out[2][1] += ok; mark(n, ok, '<b>Đáp án: ' + L[x.a] + '. ' + esc(R.p3.people[x.a].name) + '.</b> ' + esc(x.ex)); });
-    R.p4.paras.forEach(function (p, i) { var n = 'r4_' + i, ok = ANS[n] === R.p4.a[i]; out[3][1] += ok; mark(n, ok, '<b>Đáp án: ' + L[R.p4.a[i]] + '. ' + esc(R.p4.headings[R.p4.a[i]]) + '.</b> ' + esc(R.p4.ex[i])); });
-    return out;
+    (has('r3') ? R.p3.items : []).forEach(function (x, i) { var n = 'r3_' + i, ok = ANS[n] === x.a; out[2][1] += ok; mark(n, ok, '<b>Đáp án: ' + L[x.a] + '. ' + esc(R.p3.people[x.a].name) + '.</b> ' + esc(x.ex)); });
+    (has('r4') ? R.p4.paras : []).forEach(function (p, i) { var n = 'r4_' + i, ok = ANS[n] === R.p4.a[i]; out[3][1] += ok; mark(n, ok, '<b>Đáp án: ' + L[R.p4.a[i]] + '. ' + esc(R.p4.headings[R.p4.a[i]]) + '.</b> ' + esc(R.p4.ex[i])); });
+    return out.filter(function (p, i) { return has('r' + (i + 1)); });
   }
 
   /* ---------- LISTENING ---------- */
   function renderListening() {
     var Ls = T.listening, h = '', n = 0;
-    h += part('Part 1 · Information recognition', 'Nghe và chọn đáp án đúng. ' + (EXAM ? 'Mỗi đoạn được nghe tối đa 2 lần.' : 'Luyện tập: nghe bao nhiêu lần tuỳ thích.'), Ls.p1.map(function (x, i) {
+    if (has('l1')) h += part('Part 1 · Information recognition', 'Nghe và chọn đáp án đúng. ' + (EXAM ? 'Mỗi đoạn được nghe tối đa 2 lần.' : 'Luyện tập: nghe bao nhiêu lần tuỳ thích.'), Ls.p1.map(function (x, i) {
       var nm = 'l1_' + i; n++;
       return '<div class="card" data-item="' + nm + '"><p class="q"><span class="qn">' + n + '</span><span>' + esc(x.q) + '</span></p>' + player(au('l1-' + ('0' + (i + 1)).slice(-2)), 'l1-' + i) + radios(nm, x.o) + script(x.script) + exBox('') + '</div>';
     }).join(''));
-    h += part('Part 2 · Information matching', Ls.p2.title, '<div class="card"><ol class="heads">' + Ls.p2.options.map(function (o, i) { return '<li>' + L[i] + '. ' + esc(o) + '</li>'; }).join('') + '</ol></div>' +
+    if (has('l2')) h += part('Part 2 · Information matching', Ls.p2.title, '<div class="card"><ol class="heads">' + Ls.p2.options.map(function (o, i) { return '<li>' + L[i] + '. ' + esc(o) + '</li>'; }).join('') + '</ol></div>' +
       Ls.p2.speakers.map(function (s, i) { var nm = 'l2_' + i; n++; return '<div class="card" data-item="' + nm + '"><p class="q"><span class="qn">' + n + '</span><span>Speaker ' + (i + 1) + '</span></p>' + player(au('l2-' + (i + 1)), 'l2-' + i) + sel(nm, Ls.p2.options, 'chọn câu', L) + script(s.script) + exBox('') + '</div>'; }).join(''));
-    h += part('Part 3 · Opinion matching', Ls.p3.title, '<div class="card">' + player(au('l3'), 'l3') + script(Ls.p3.script) + '</div>' +
+    if (has('l3')) h += part('Part 3 · Opinion matching', Ls.p3.title, '<div class="card">' + player(au('l3'), 'l3') + script(Ls.p3.script) + '</div>' +
       Ls.p3.items.map(function (x, i) { var nm = 'l3_' + i; n++; return '<div class="card" data-item="' + nm + '"><p class="q"><span class="qn">' + n + '</span><span>' + esc(x.q) + '</span></p>' + radios(nm, ['Man', 'Woman', 'Both'], ' h') + exBox('') + '</div>'; }).join(''));
-    Ls.p4.forEach(function (p, k) {
+    (has('l4') ? Ls.p4 : []).forEach(function (p, k) {
       h += part('Part 4 · Monologue ' + (k + 1), p.title, '<div class="card">' + player(au('l4-' + (k + 1)), 'l4-' + k) + script(p.script) + '</div>' +
         p.qs.map(function (x, j) { var nm = 'l4_' + k + '_' + j; n++; return '<div class="card" data-item="' + nm + '"><p class="q"><span class="qn">' + n + '</span><span>' + esc(x.q) + '</span></p>' + radios(nm, x.o) + exBox('') + '</div>'; }).join(''));
     });
@@ -163,12 +172,12 @@
   }
   function gradeListening() {
     var Ls = T.listening, out = [['Part 1', 0, 13], ['Part 2', 0, 4], ['Part 3', 0, 4], ['Part 4', 0, 4]], MW = { M: 0, W: 1, B: 2 }, MWN = ['Man', 'Woman', 'Both'];
-    Ls.p1.forEach(function (x, i) { var n = 'l1_' + i, ok = ANS[n] === x.a; out[0][1] += ok; mark(n, ok, '<b>Đáp án: ' + esc(x.o[x.a]) + '.</b> ' + esc(x.ex), x.a); });
-    Ls.p2.speakers.forEach(function (s, i) { var n = 'l2_' + i, ok = ANS[n] === s.a; out[1][1] += ok; mark(n, ok, '<b>Đáp án: ' + L[s.a] + '. ' + esc(Ls.p2.options[s.a]) + '.</b> ' + esc(s.ex)); });
-    Ls.p3.items.forEach(function (x, i) { var n = 'l3_' + i, k = MW[x.a], ok = ANS[n] === k; out[2][1] += ok; mark(n, ok, '<b>Đáp án: ' + MWN[k] + '.</b> ' + esc(x.ex), k); });
-    Ls.p4.forEach(function (p, k) { p.qs.forEach(function (x, j) { var n = 'l4_' + k + '_' + j, ok = ANS[n] === x.a; out[3][1] += ok; mark(n, ok, '<b>Đáp án: ' + esc(x.o[x.a]) + '.</b> ' + esc(x.ex), x.a); }); });
+    (has('l1') ? Ls.p1 : []).forEach(function (x, i) { var n = 'l1_' + i, ok = ANS[n] === x.a; out[0][1] += ok; mark(n, ok, '<b>Đáp án: ' + esc(x.o[x.a]) + '.</b> ' + esc(x.ex), x.a); });
+    (has('l2') ? Ls.p2.speakers : []).forEach(function (s, i) { var n = 'l2_' + i, ok = ANS[n] === s.a; out[1][1] += ok; mark(n, ok, '<b>Đáp án: ' + L[s.a] + '. ' + esc(Ls.p2.options[s.a]) + '.</b> ' + esc(s.ex)); });
+    (has('l3') ? Ls.p3.items : []).forEach(function (x, i) { var n = 'l3_' + i, k = MW[x.a], ok = ANS[n] === k; out[2][1] += ok; mark(n, ok, '<b>Đáp án: ' + MWN[k] + '.</b> ' + esc(x.ex), k); });
+    (has('l4') ? Ls.p4 : []).forEach(function (p, k) { p.qs.forEach(function (x, j) { var n = 'l4_' + k + '_' + j, ok = ANS[n] === x.a; out[3][1] += ok; mark(n, ok, '<b>Đáp án: ' + esc(x.o[x.a]) + '.</b> ' + esc(x.ex), x.a); }); });
     [].forEach.call(document.querySelectorAll('details.script'), function (d) { d.classList.remove('hide'); });
-    return out;
+    return out.filter(function (p, i) { return has('l' + (i + 1)); });
   }
 
   /* ---------- đánh dấu đúng sai ---------- */
@@ -190,14 +199,14 @@
   function sample(txt, lab) { return '<details class="sample"><summary>' + (lab || '💡 Xem bài mẫu') + '</summary><div>' + esc(txt) + '</div></details>'; }
   function renderWriting() {
     var W = T.writing, h = '';
-    h += part('Part 1 · Word-level writing', W.p1.intro, W.p1.qs.map(function (q, i) {
+    if (has('w1')) h += part('Part 1 · Word-level writing', W.p1.intro, W.p1.qs.map(function (q, i) {
       return '<div class="card"><div class="chat"><span class="av">' + (i + 1) + '</span><span class="bub">' + esc(q) + '</span></div><input class="short" name="w1_' + i + '" value="' + esc(ANS['w1_' + i] || '') + '" autocomplete="off" spellcheck="false"><div class="wc" data-for="w1_' + i + '" data-min="1" data-max="5"></div>' + sample(W.p1.samples[i], '💡 Gợi ý') + '</div>';
     }).join('') + '<p class="muted">Gợi ý thời gian: 3 phút.</p>');
-    h += part('Part 2 · Short text writing', W.p2.intro, '<div class="card"><p class="q">' + esc(W.p2.q) + '</p>' + wbox('w2', 20, 30, 4) + (W.p2.tips ? '<p class="tip">' + esc(W.p2.tips) + '</p>' : '') + sample(W.p2.sample) + '</div><p class="muted">Gợi ý thời gian: 7 phút.</p>');
-    h += part('Part 3 · Three written responses', W.p3.intro, W.p3.qs.map(function (q, i) {
+    if (has('w2')) h += part('Part 2 · Short text writing', W.p2.intro, '<div class="card"><p class="q">' + esc(W.p2.q) + '</p>' + wbox('w2', 20, 30, 4) + (W.p2.tips ? '<p class="tip">' + esc(W.p2.tips) + '</p>' : '') + sample(W.p2.sample) + '</div><p class="muted">Gợi ý thời gian: 7 phút.</p>');
+    if (has('w3')) h += part('Part 3 · Three written responses', W.p3.intro, W.p3.qs.map(function (q, i) {
       return '<div class="card"><div class="chat"><span class="av">' + esc(q.who.charAt(0)) + '</span><span class="bub"><b>' + esc(q.who) + ':</b> ' + esc(q.q) + '</span></div>' + wbox('w3_' + i, 30, 40, 4) + sample(W.p3.samples[i]) + '</div>';
     }).join('') + '<p class="muted">Gợi ý thời gian: 10 phút.</p>');
-    h += part('Part 4 · Formal and informal writing', W.p4.intro, '<div class="mail card">' + esc(W.p4.email) + '</div>' +
+    if (has('w4')) h += part('Part 4 · Formal and informal writing', W.p4.intro, '<div class="mail card">' + esc(W.p4.email) + '</div>' +
       '<div class="card"><p class="q">' + esc(W.p4.informal.task) + '</p>' + wbox('w4a', 40, 60, 5) + sample(W.p4.informal.sample) + '</div>' +
       '<div class="card"><p class="q">' + esc(W.p4.formal.task) + '</p>' + wbox('w4b', 120, 150, 10) + sample(W.p4.formal.sample) + '</div>' + (W.p4.tips ? '<p class="tip">' + esc(W.p4.tips) + '</p>' : '') + '<p class="muted">Gợi ý thời gian: 30 phút.</p>');
     return h;
@@ -230,10 +239,10 @@
       var id = 's' + partNo + '-' + (i + 1); SPK.push({ id: id, prep: prep, secs: secs });
       return '<div class="card" data-spk="' + id + '"><p class="q"><span class="qn">' + (i + 1) + '</span><span>' + esc(text) + '</span></p><div class="rec"><button class="btn sm" type="button" data-go>▶ Bắt đầu</button><span class="st">' + (prep ? prep + ' giây chuẩn bị · ' : '') + 'nói ' + (secs >= 60 ? secs / 60 + ' phút' : secs + ' giây') + '</span><div class="meter"><i></i></div></div>' + (samp ? sample(samp, '💡 Câu trả lời mẫu') : '') + '</div>';
     }
-    h += part('Part 1 · Personal information', 'Trả lời 3 câu hỏi về bản thân, mỗi câu 30 giây.', P.p1.qs.map(function (x, i) { return q(1, i, x, 0, 30, P.p1.samples && P.p1.samples[i]); }).join(''));
-    h += part('Part 2 · Describe, express opinion and provide reasons', 'Mô tả bức ảnh và trả lời 2 câu hỏi liên quan, mỗi câu 45 giây.', '<div class="pics">' + pic(P.p2.img, 's2') + '</div>' + P.p2.qs.map(function (x, i) { return q(2, i, x, 0, 45, P.p2.samples && P.p2.samples[i]); }).join(''));
-    h += part('Part 3 · Describe, compare and provide reasons', 'So sánh hai bức ảnh và trả lời câu hỏi, mỗi câu 45 giây.', '<div class="pics two">' + pic(P.p3.imgs[0], 's3a') + pic(P.p3.imgs[1], 's3b') + '</div>' + P.p3.qs.map(function (x, i) { return q(3, i, x, 0, 45, P.p3.samples && P.p3.samples[i]); }).join(''));
-    h += part('Part 4 · Discuss personal experience and opinion', 'Đọc cả 3 câu hỏi, có 1 phút chuẩn bị (được ghi chú), rồi nói liền 2 phút trả lời cả 3 câu.', '<div class="pics">' + pic(P.p4.img, 's4') + '</div><div class="card"><ol style="margin:0;padding-left:20px">' + P.p4.qs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' + q(4, 0, 'Trả lời cả 3 câu hỏi trên', 60, 120, P.p4.sample) + '<div class="card"><textarea placeholder="Ghi chú nhanh trong 1 phút chuẩn bị…" rows="3" name="s4note">' + esc(ANS.s4note || '') + '</textarea></div>');
+    if (has('s1')) h += part('Part 1 · Personal information', 'Trả lời 3 câu hỏi về bản thân, mỗi câu 30 giây.', P.p1.qs.map(function (x, i) { return q(1, i, x, 0, 30, P.p1.samples && P.p1.samples[i]); }).join(''));
+    if (has('s2')) h += part('Part 2 · Describe, express opinion and provide reasons', 'Mô tả bức ảnh và trả lời 2 câu hỏi liên quan, mỗi câu 45 giây.', '<div class="pics">' + pic(P.p2.img, 's2') + '</div>' + P.p2.qs.map(function (x, i) { return q(2, i, x, 0, 45, P.p2.samples && P.p2.samples[i]); }).join(''));
+    if (has('s3')) h += part('Part 3 · Describe, compare and provide reasons', 'So sánh hai bức ảnh và trả lời câu hỏi, mỗi câu 45 giây.', '<div class="pics two">' + pic(P.p3.imgs[0], 's3a') + pic(P.p3.imgs[1], 's3b') + '</div>' + P.p3.qs.map(function (x, i) { return q(3, i, x, 0, 45, P.p3.samples && P.p3.samples[i]); }).join(''));
+    if (has('s4')) h += part('Part 4 · Discuss personal experience and opinion', 'Đọc cả 3 câu hỏi, có 1 phút chuẩn bị (được ghi chú), rồi nói liền 2 phút trả lời cả 3 câu.', '<div class="pics">' + pic(P.p4.img, 's4') + '</div><div class="card"><ol style="margin:0;padding-left:20px">' + P.p4.qs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' + q(4, 0, 'Trả lời cả 3 câu hỏi trên', 60, 120, P.p4.sample) + '<div class="card"><textarea placeholder="Ghi chú nhanh trong 1 phút chuẩn bị…" rows="3" name="s4note">' + esc(ANS.s4note || '') + '</textarea></div>');
     return h;
   }
   var STREAM = null, BUSY = false;
@@ -292,18 +301,18 @@
       var miss = [].filter.call(main.querySelectorAll('[data-item]'), function (b) { return ANS[b.getAttribute('data-item')] == null; }).length;
       if (miss && !confirm('Còn ' + miss + ' câu chưa làm. Nộp bài luôn?')) return;
     }
-    DONE = true; stopTimer(); document.body.classList.add('graded');
+    DONE = true; window.ETS_LOOKUP = true; stopTimer(); document.body.classList.add('graded');
     var parts = SK === 'core' ? gradeCore() : SK === 'reading' ? gradeReading() : gradeListening();
     var got = 0, tot = 0; parts.forEach(function (p) { got += p[1]; tot += p[2]; });
-    var scale = Math.round(got / tot * 50), lv = SK === 'core' ? '' : cefr(scale), mins = Math.round((Date.now() - t0) / 60000);
+    var scale = Math.round(got / tot * 50), lv = SK === 'core' || PP ? '' : cefr(scale), mins = Math.round((Date.now() - t0) / 60000);
     var res = document.createElement('div'); res.className = 'result'; res.id = 'ketqua';
-    res.innerHTML = '<h2>Kết quả ' + esc(SKILLS[SK]) + '</h2><div><span class="big">' + scale + '<small>/50</small></span>' + (lv ? '<span class="cefr">' + lv + '</span>' : '') + '</div>' +
+    res.innerHTML = '<h2>Kết quả ' + esc(PP ? PN[PP] : SKILLS[SK]) + '</h2><div><span class="big">' + scale + '<small>/50</small></span>' + (lv ? '<span class="cefr">' + lv + '</span>' : '') + '</div>' +
       '<table>' + parts.map(function (p) { return '<tr><td>' + p[0] + '</td><td>' + p[1] + '/' + p[2] + '</td></tr>'; }).join('') + '<tr><td>Tổng số câu đúng</td><td>' + got + '/' + tot + '</td></tr></table>' +
-      '<p class="note">' + (SK === 'core' ? 'Phần Core tính trên thang 0–50 (mỗi câu 1 điểm), không quy ra CEFR riêng nhưng được dùng để xét khi điểm kỹ năng ở sát ngưỡng.' : 'Điểm quy đổi và bậc CEFR chỉ là <b>ước tính</b> từ số câu đúng; điểm thật của Aptis còn tính độ khó từng câu.') + ' Kéo xuống xem đáp án và giải thích 💡 từng câu.</p>' +
+      '<p class="note">' + (PP ? 'Đây là bài luyện riêng ' + PN[PP] + ': điểm quy ra thang 50 chỉ để biết mình làm đúng bao nhiêu, không phải điểm thi.' : SK === 'core' ? 'Phần Core tính trên thang 0–50 (mỗi câu 1 điểm), không quy ra CEFR riêng nhưng được dùng để xét khi điểm kỹ năng ở sát ngưỡng.' : 'Điểm quy đổi và bậc CEFR chỉ là <b>ước tính</b> từ số câu đúng; điểm thật của Aptis còn tính độ khó từng câu.') + ' Kéo xuống xem đáp án và giải thích 💡 từng câu.</p>' +
       '<div class="row"><button class="btn sm" type="button" data-redo>↻ Làm lại</button><a class="btn sm alt" href="./">Về trang chủ</a></div>';
     main.prepend(res); res.scrollIntoView({ behavior: 'smooth' });
-    var h = J('aptis.hist', []); h.push({ t: TID, s: SK, got: got, tot: tot, sc: scale, lv: lv, at: Date.now(), thi: EXAM ? 1 : 0, m: mins }); while (h.length > 300) h.shift(); S('aptis.hist', h);
-    send({ part: SKILLS[SK], mode: EXAM ? 'Thi thử' : 'Luyện tập', got: got, total: tot, band: lv || String(scale), minutes: String(mins), auto: !!auto,
+    var h = J('aptis.hist', []); h.push({ t: TID, s: SK, p: PP || undefined, got: got, tot: tot, sc: scale, lv: lv, at: Date.now(), thi: EXAM ? 1 : 0, m: mins }); while (h.length > 300) h.shift(); S('aptis.hist', h);
+    send({ part: PP ? PN[PP] : SKILLS[SK], mode: EXAM ? 'Thi thử' : 'Luyện tập', got: got, total: tot, band: lv || String(scale), minutes: String(mins), auto: !!auto,
       wrong: [].map.call(main.querySelectorAll('.tag.bad'), function (t) { var q = t.closest('[data-item]'); return q ? q.getAttribute('data-item') : ''; }).filter(Boolean).join(', ') });
     localStorage.removeItem(AKEY); localStorage.removeItem('aptis.plays.' + TID); var fb = document.getElementById('submitBtn'); if (fb) fb.disabled = true;
   }
@@ -322,8 +331,9 @@
 
   /* ---------- khởi động ---------- */
   function start() {
-    document.title = 'Aptis · ' + T.title + ' · ' + SKILLS[SK];
-    document.getElementById('tt').innerHTML = '<b>' + esc(T.title) + ' · ' + esc(SKILLS[SK]) + '</b><small>' + (SK === 'speaking' ? 'Ghi âm và tự nghe lại' : SK === 'writing' ? (EXAM ? 'Thi thử · 50 phút · ' : '') + 'Gửi bài cho thầy chấm' : EXAM ? 'Thi thử · ' + MINUTES[SK] + ' phút' : 'Luyện tập · tự chấm') + '</small>';
+    window.ETS_LOOKUP = !EXAM; /* thi thử: tắt tra từ tới khi nộp bài */
+    document.title = 'Aptis · ' + T.title + ' · ' + (PP ? PN[PP] : SKILLS[SK]);
+    document.getElementById('tt').innerHTML = '<b>' + esc(T.title) + ' · ' + esc(PP ? PN[PP] : SKILLS[SK]) + '</b><small>' + (SK === 'speaking' ? 'Ghi âm và tự nghe lại' : SK === 'writing' ? (EXAM ? 'Thi thử · 50 phút · ' : '') + 'Gửi bài cho thầy chấm' : EXAM ? 'Thi thử · ' + MINUTES[SK] + ' phút' : 'Luyện tập · tự chấm') + '</small>';
     var body = SK === 'core' ? renderCore() : SK === 'reading' ? renderReading() : SK === 'listening' ? renderListening() : SK === 'writing' ? renderWriting() : renderSpeaking();
     var foot = SK === 'writing' ? '<div class="foot"><button class="btn" id="sendW" type="button">📨 Gửi bài cho thầy</button><button class="btn alt" id="copyW" type="button">📋 Chép bài</button></div>'
       : SK === 'speaking' ? '<div class="foot"><a class="btn alt" href="./">Về trang chủ</a></div>'
@@ -348,7 +358,7 @@
         if (!words) { toast('Anh/chị chưa viết gì cả.'); return; }
         if (!w.name) { var nm = prompt('Nhập họ tên để thầy biết bài của ai nhé:'); if (!nm) return; S('aptis.name', nm.trim()); }
         send({ mode: 'Writing', part: 'Aptis Writing', got: words, total: '', minutes: String(Math.round((Date.now() - t0) / 60000)), wrong: writingText(), prompt: T.writing.club });
-        var h = J('aptis.hist', []); h.push({ t: TID, s: 'writing', at: Date.now(), words: words }); S('aptis.hist', h);
+        var h = J('aptis.hist', []); h.push({ t: TID, s: 'writing', p: PP || undefined, at: Date.now(), words: words }); S('aptis.hist', h);
         toast('Đã gửi bài cho thầy ✔'); sw.textContent = '✔ Đã gửi · gửi lại';
       };
       document.getElementById('copyW').onclick = function () { var t = writingText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('Đã chép bài vào bộ nhớ tạm.'); }, function () { prompt('Chép đoạn này:', t); }); };

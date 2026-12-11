@@ -1,0 +1,79 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 aria-hidden=%22true%22%3E%3Cdefs%3E%3Cfilter id=%22lgf%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.05%22 numOctaves=%222%22 seed=%223%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%222.4%22/%3E%3C/filter%3E%3C/defs%3E%3Ccircle class=%22lg-bg%22 cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23a8691a%22/%3E%3Cg filter=%22url(%23lgf)%22 transform=%22translate(10 12) scale(.82)%22%3E%3Cpath d=%22M50 26 C 76 24 88 50 83 76 C 78 98 54 106 36 100 C 16 94 10 72 15 52 C 20 34 33 27 50 26 Z%22 fill=%22%23ffc94a%22 transform=%22translate(2 2)%22/%3E%3Cpath d=%22M50 26 C 76 24 88 50 83 76 C 78 98 54 106 36 100 C 16 94 10 72 15 52 C 20 34 33 27 50 26 Z%22 fill=%22none%22 stroke=%22%232b2118%22 stroke-width=%223.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M50 27 q0 -6 3 -11%22 fill=%22none%22 stroke=%22%232b2118%22 stroke-width=%223.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M53 17 C 60 6 75 6 80 10 C 74 19 63 22 53 17 Z%22 fill=%22%238fe0ad%22 stroke=%22%232b2118%22 stroke-width=%223.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%222.6%22/%3E%3Cpath d=%22M38 60 l1 5 M60 60 l1 5%22 stroke=%22%232b2118%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M41 72 q9 8 17 -1%22 fill=%22none%22 stroke=%22%232b2118%22 stroke-width=%223.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M28 70 l3 -3 M31 71 l3 -3 M66 71 l3 -3 M69 70 l3 -3%22 stroke=%22%23ff7b6b%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/aptis.css?v=2">
+<title>Aptis · Luyện từng Part</title>
+<meta name="description" content="Ôn từng Part của đề Aptis General: cách làm, mẹo và bài luyện riêng từng Part, tự chấm có giải thích tiếng Việt.">
+<style>
+.hero{padding:28px 0 4px}.hero h1{font-size:clamp(28px,6vw,40px);margin:0 0 6px}.hero p{margin:0;color:var(--dim);max-width:60ch}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.toc a{text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--acc-ink)}
+.toc a:hover{border-color:var(--acc);background:var(--acc-soft)}
+.sec{margin:28px 0 0;scroll-margin-top:12px}.sec>h2{font-size:24px;margin:0 0 8px}
+.pt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.pt h3{margin:0;font-size:18px}.pt .fm{color:var(--dim);font-size:14.5px;margin:3px 0 8px}
+.pt ul{margin:0 0 10px;padding-left:20px;font-size:15px;line-height:1.55}.pt li{margin:2px 0}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.tl a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:var(--acc-ink);font-weight:700;font-size:14px;border:1.5px solid var(--line);border-radius:var(--r);min-height:48px;padding:4px 6px;text-align:center;transition:border-color .15s,background .15s}
+.tl a:hover{border-color:var(--acc);background:var(--acc-soft)}
+.tl a i{font-style:normal;font-size:12px;font-weight:600;color:var(--ok)}
+.src{font-size:13.5px;color:var(--dim);margin:32px 0 40px}
+</style>
+</head>
+<body>
+<header class="mnav"><div class="in"><a class="mbrand" href="./" aria-label="Minto English — Aptis"><svg class="mlogo" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="lgf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs><circle class="lg-bg" cx="50" cy="50" r="48" fill="#a8691a"/><g filter="url(#lgf)" transform="translate(10 12) scale(.82)"><path d="M50 26 C 76 24 88 50 83 76 C 78 98 54 106 36 100 C 16 94 10 72 15 52 C 20 34 33 27 50 26 Z" fill="#ffc94a" transform="translate(2 2)"/><path d="M50 26 C 76 24 88 50 83 76 C 78 98 54 106 36 100 C 16 94 10 72 15 52 C 20 34 33 27 50 26 Z" fill="none" stroke="#2b2118" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 27 q0 -6 3 -11" fill="none" stroke="#2b2118" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 17 C 60 6 75 6 80 10 C 74 19 63 22 53 17 Z" fill="#8fe0ad" stroke="#2b2118" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/><path d="M38 60 l1 5 M60 60 l1 5" stroke="#2b2118" stroke-width="5" stroke-linecap="round"/><path d="M41 72 q9 8 17 -1" fill="none" stroke="#2b2118" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 70 l3 -3 M31 71 l3 -3 M66 71 l3 -3 M69 70 l3 -3" stroke="#ff7b6b" stroke-width="2.4" stroke-linecap="round"/></g></svg><span><b>Minto English<em>APTIS</em></b><small lang="ja">ミント英語</small></span></a><nav class="mlinks" aria-label="Menu"><a href="https://mangomint1805.github.io/minto-dictionary/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg><span>Từ điển</span></a><a href="https://mangomint1805.github.io/cam/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>IELTS</span></a><a href="https://mangomint1805.github.io/toeic/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>TOEIC</span></a><a href="./" aria-current="page"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>Aptis</span></a><a href="https://mangomint1805.github.io/cam/flashcards.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/></svg><span>Flashcard</span></a></nav></div></header>
+<main class="wrap">
+  <header class="hero">
+    <h1>Luyện từng Part</h1>
+    <p>Phần nào yếu thì luyện riêng phần đó. Mỗi Part có cách làm, mẹo ngắn và bài luyện lấy từ 10 đề trên web. Phần trắc nghiệm chấm ngay, có giải thích tiếng Việt.</p>
+  </header>
+  <nav class="toc" id="toc" aria-label="Các kỹ năng"></nav>
+  <div id="parts"></div>
+  <p class="src">Luyện từng Part luôn ở chế độ luyện tập: không giới hạn giờ, nghe lại thoải mái. Muốn thi thử đúng giờ thì làm cả kỹ năng ở trang chủ nhé.</p>
+</main>
+<script src="tests/list.js?v=2"></script>
+<script>
+(function(){
+  var SK=[
+    {s:'core',id:'core',name:'Grammar & Vocabulary',parts:[
+      ['g','Grammar','25 câu chọn đáp án đúng, mỗi câu 3 lựa chọn, khó dần từ A1 đến C1.',['Đọc cả câu, tìm dấu hiệu thời gian (yesterday, since, by next year…) trước khi chọn.','Câu hội thoại A/B: đọc kỹ câu của A để biết B cần trả lời thế nào.','Đừng dừng quá 30 giây ở một câu; phần Core chỉ có 25 phút cho 50 câu.']],
+      ['v','Vocabulary','5 nhóm, mỗi nhóm 5 câu: từ gần nghĩa, điền từ vào câu, chọn từ theo định nghĩa, từ hay đi cùng nhau.',['Mỗi nhóm có 10 từ cho 5 câu: làm câu chắc trước, rồi loại trừ dần.','Nhóm "từ hay đi cùng": học theo cụm như make a decision, take a photo, heavy rain.','Nhóm định nghĩa: tìm từ loại trước (danh từ, động từ, tính từ) để loại bớt phương án.']]]},
+    {s:'reading',id:'reading',name:'Reading',parts:[
+      ['r1','Part 1 · Hoàn thành câu','Một tin nhắn hoặc email ngắn có 5 chỗ trống, mỗi chỗ chọn 1 trong 3 từ.',['Đọc cả câu trước và sau chỗ trống, không chỉ vài chữ cạnh đó.','Chọn từ vừa đúng nghĩa vừa đúng ngữ pháp (số ít/số nhiều, thì của động từ).']],
+      ['r2','Part 2 · Sắp xếp câu','Câu đầu cho sẵn, xếp 5 câu còn lại theo đúng thứ tự. Có 2 bài.',['Tìm từ nối thời gian: first, then, after that, finally.','Câu nhắc tên đầy đủ (Anna, the café) thường đứng trước câu dùng đại từ (she, it, this).','Xếp xong đọc lại một lượt từ đầu đến cuối xem câu chuyện có liền mạch không.']],
+      ['r3','Part 3 · Ai nói gì','4 người viết ý kiến, trả lời 7 câu "Who…?" bằng cách chọn đúng người.',['Đọc 7 câu hỏi trước và gạch ý chính của mỗi câu.','Đáp án thường được nói bằng từ khác (paraphrase), đừng chỉ dò từ giống hệt.','Mỗi người được chọn ít nhất một lần.']],
+      ['r4','Part 4 · Chọn tiêu đề','Một bài dài 7 đoạn, chọn tiêu đề cho từng đoạn từ 8 tiêu đề (thừa 1).',['Đọc câu đầu và câu cuối mỗi đoạn để nắm ý chính.','Tiêu đề phải khớp ý cả đoạn, cẩn thận tiêu đề chỉ khớp một chi tiết nhỏ.','Làm đoạn dễ trước, đoạn khó để cuối khi còn ít tiêu đề.']]]},
+    {s:'listening',id:'listening',name:'Listening',parts:[
+      ['l1','Part 1 · Nghe thông tin','13 đoạn ngắn (lời nhắn, thông báo, hội thoại), mỗi đoạn một câu hỏi 3 lựa chọn.',['Đọc câu hỏi và 3 phương án trước khi bấm nghe.','Cả 3 phương án thường đều được nhắc tới: nghe đến hết, chú ý các câu đổi ý như "actually…", "no, wait…".']],
+      ['l2','Part 2 · Ghép người nói','4 người nói về cùng một chủ đề, ghép mỗi người với 1 trong 6 câu (thừa 2).',['Đọc 6 câu trước, đoán từ khoá có thể nghe thấy.','Nghe ý chính của cả đoạn, đừng chọn chỉ vì nghe thấy một từ trùng.']],
+      ['l3','Part 3 · Ý kiến nam, nữ','Một cuộc hội thoại giữa nam và nữ, quyết định mỗi ý kiến là của người nam, người nữ hay cả hai.',['Để ý ai nói câu đó và người kia có đồng ý không: "I agree", "me too", "I\u2019m not so sure".','Chọn Both khi cả hai đều nói hoặc đều đồng ý cùng một ý.']],
+      ['l4','Part 4 · Bài nói dài','2 bài độc thoại dài, mỗi bài 2 câu hỏi về ý chính, thái độ hoặc mục đích của người nói.',['Đọc 2 câu hỏi trước, nghe cả bài rồi mới chọn.','Câu hỏi thái độ (người nói nghĩ gì): chú ý tính từ và các câu như "what worries me is…".']]]},
+    {s:'writing',id:'writing',name:'Writing',parts:[
+      ['w1','Part 1 · Trả lời ngắn','5 câu hỏi đơn giản, mỗi câu trả lời 1–5 từ.',['Trả lời ngắn, đúng trọng tâm, viết đúng chính tả.']],
+      ['w2','Part 2 · Viết đoạn ngắn','Viết 20–30 từ về bản thân để đăng ký câu lạc bộ.',['Viết câu hoàn chỉnh, trả lời đúng câu hỏi được hỏi.','Canh đủ 20–30 từ, web có đếm từ giúp em.']],
+      ['w3','Part 3 · Trả lời 3 tin nhắn','Trả lời 3 câu hỏi của thành viên câu lạc bộ, mỗi câu 30–40 từ.',['Trả lời thẳng câu hỏi, thêm một lý do và một ví dụ.','Dùng từ nối: because, so, for example, however.']],
+      ['w4','Part 4 · Hai email','Viết một email thân mật (khoảng 50 từ) và một email trang trọng (120–150 từ) về cùng một việc.',['Email thân mật viết như nói với bạn; email trang trọng dùng Dear Sir or Madam, I am writing to…, Yours faithfully.','Email trang trọng nên có 3–4 đoạn: lý do viết, vấn đề, đề xuất, lời kết.']]]},
+    {s:'speaking',id:'speaking',name:'Speaking',parts:[
+      ['s1','Part 1 · Về bản thân','3 câu hỏi về bản thân, mỗi câu nói 30 giây.',['Trả lời câu hỏi rồi thêm 1–2 chi tiết hoặc lý do.']],
+      ['s2','Part 2 · Mô tả ảnh','Mô tả một bức ảnh và trả lời 2 câu hỏi liên quan, mỗi câu 45 giây.',['Dùng In the picture, I can see…, in the background, on the left.','Câu hỏi ý kiến: nêu ý kiến, lý do, ví dụ.']],
+      ['s3','Part 3 · So sánh hai ảnh','So sánh hai bức ảnh và trả lời 2 câu hỏi, mỗi câu 45 giây.',['Dùng both, while, whereas, more… than để so sánh.','Nói cả điểm giống và khác, rồi nêu mình thích bên nào và vì sao.']],
+      ['s4','Part 4 · Nói 2 phút','3 câu hỏi về trải nghiệm và ý kiến; 1 phút chuẩn bị, nói liền 2 phút.',['Lúc chuẩn bị chỉ ghi từ khoá, không viết cả câu.','Trả lời lần lượt cả 3 câu hỏi, kể trải nghiệm thật để nói được lâu hơn.']]]}
+  ];
+  function J(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var TL=window.APTIS_LIST||[],H=J('aptis.hist',[]);
+  function last(t,p){for(var i=H.length-1;i>=0;i--){var r=H[i];if(r.t===t&&r.p===p)return r}return null}
+  document.getElementById('toc').innerHTML=SK.map(function(k){return '<a href="#'+k.id+'">'+esc(k.name)+'</a>'}).join('');
+  document.getElementById('parts').innerHTML=SK.map(function(k){
+    return '<section class="sec" id="'+k.id+'"><h2>'+esc(k.name)+'</h2>'+k.parts.map(function(p){
+      return '<article class="pt"><h3>'+esc(p[1])+'</h3><p class="fm">'+esc(p[2])+'</p><ul>'+p[3].map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul><div class="tl">'+
+        TL.map(function(t){var r=last(t.id,p[0]),res=r?(r.tot?r.got+'/'+r.tot:'✓'):'';return '<a href="test.html?t='+t.id+'&s='+k.s+'&p='+p[0]+'">Đề '+esc(t.id.slice(1))+(res?'<i>'+esc(res)+'</i>':'')+'</a>'}).join('')+'</div></article>'}).join('')+'</section>';
+  }).join('');
+})();
+</script>
+</body></html>
