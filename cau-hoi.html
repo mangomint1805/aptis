@@ -1,0 +1,69 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 aria-hidden=%22true%22%3E%3Cdefs%3E%3Cfilter id=%22lgf%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.05%22 numOctaves=%222%22 seed=%223%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%222.4%22/%3E%3C/filter%3E%3C/defs%3E%3Ccircle class=%22lg-bg%22 cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23a8691a%22/%3E%3Cg filter=%22url(%23lgf)%22 transform=%22translate(10 12) scale(.82)%22%3E%3Cpath d=%22M50 26 C 76 24 88 50 83 76 C 78 98 54 106 36 100 C 16 94 10 72 15 52 C 20 34 33 27 50 26 Z%22 fill=%22%23ffc94a%22 transform=%22translate(2 2)%22/%3E%3Cpath d=%22M50 26 C 76 24 88 50 83 76 C 78 98 54 106 36 100 C 16 94 10 72 15 52 C 20 34 33 27 50 26 Z%22 fill=%22none%22 stroke=%22%232b2118%22 stroke-width=%223.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M50 27 q0 -6 3 -11%22 fill=%22none%22 stroke=%22%232b2118%22 stroke-width=%223.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M53 17 C 60 6 75 6 80 10 C 74 19 63 22 53 17 Z%22 fill=%22%238fe0ad%22 stroke=%22%232b2118%22 stroke-width=%223.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%222.6%22/%3E%3Cpath d=%22M38 60 l1 5 M60 60 l1 5%22 stroke=%22%232b2118%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M41 72 q9 8 17 -1%22 fill=%22none%22 stroke=%22%232b2118%22 stroke-width=%223.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M28 70 l3 -3 M31 71 l3 -3 M66 71 l3 -3 M69 70 l3 -3%22 stroke=%22%23ff7b6b%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/aptis.css?v=2">
+<title>Aptis · Câu hỏi hay gặp</title>
+<meta name="description" content="Câu hỏi Speaking và Writing hay gặp trong đề Aptis General, kèm bài mẫu dễ học và nút nghe.">
+<style>
+.hero{padding:28px 0 4px}.hero h1{font-size:clamp(28px,6vw,40px);margin:0 0 6px}.hero p{margin:0;color:var(--dim);max-width:60ch}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.toc a{text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--acc-ink)}
+.toc a:hover{border-color:var(--acc);background:var(--acc-soft)}
+.sec{margin:28px 0 0;scroll-margin-top:12px}.sec h2{font-size:23px;margin:0 0 6px}
+.tip{background:var(--hl);border-radius:var(--r);padding:10px 14px;margin:8px 0 12px;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:8px 0;overflow:hidden}
+.qa summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;font-weight:600;min-height:48px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .n{flex:none;min-width:26px;height:26px;border-radius:50%;background:var(--acc-soft);color:var(--acc-ink);display:grid;place-items:center;font-size:13px;font-weight:700}
+.qa summary .t{flex:1}
+.qa summary .ar{flex:none;color:var(--dim);transition:transform .15s}
+.qa[open] summary .ar{transform:rotate(90deg)}
+.qa .a{padding:0 14px 12px 50px}
+.qa .a p{margin:0 0 8px;font-size:15.5px;line-height:1.6}
+.qa .a .wc{font-size:13px;color:var(--dim)}
+.say{border:1.5px solid var(--acc);background:var(--card);color:var(--acc-ink);border-radius:999px;min-height:40px;padding:6px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.say:hover{background:var(--acc-soft)}
+.src{font-size:13.5px;color:var(--dim);margin:32px 0 40px}
+@media (max-width:480px){.qa .a{padding-left:14px}}
+@media (prefers-reduced-motion:reduce){.qa summary .ar{transition:none}}
+</style>
+</head>
+<body>
+<header class="mnav"><div class="in"><a class="mbrand" href="./" aria-label="Minto English — Aptis"><svg class="mlogo" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="lgf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs><circle class="lg-bg" cx="50" cy="50" r="48" fill="#a8691a"/><g filter="url(#lgf)" transform="translate(10 12) scale(.82)"><path d="M50 26 C 76 24 88 50 83 76 C 78 98 54 106 36 100 C 16 94 10 72 15 52 C 20 34 33 27 50 26 Z" fill="#ffc94a" transform="translate(2 2)"/><path d="M50 26 C 76 24 88 50 83 76 C 78 98 54 106 36 100 C 16 94 10 72 15 52 C 20 34 33 27 50 26 Z" fill="none" stroke="#2b2118" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 27 q0 -6 3 -11" fill="none" stroke="#2b2118" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 17 C 60 6 75 6 80 10 C 74 19 63 22 53 17 Z" fill="#8fe0ad" stroke="#2b2118" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/><path d="M38 60 l1 5 M60 60 l1 5" stroke="#2b2118" stroke-width="5" stroke-linecap="round"/><path d="M41 72 q9 8 17 -1" fill="none" stroke="#2b2118" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 70 l3 -3 M31 71 l3 -3 M66 71 l3 -3 M69 70 l3 -3" stroke="#ff7b6b" stroke-width="2.4" stroke-linecap="round"/></g></svg><span><b>Minto English<em>APTIS</em></b><small lang="ja">ミント英語</small></span></a><nav class="mlinks" aria-label="Menu"><a href="https://mangomint1805.github.io/minto-dictionary/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg><span>Từ điển</span></a><a href="https://mangomint1805.github.io/cam/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>IELTS</span></a><a href="https://mangomint1805.github.io/toeic/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>TOEIC</span></a><a href="./" aria-current="page"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>Aptis</span></a><a href="https://mangomint1805.github.io/cam/flashcards.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/></svg><span>Flashcard</span></a></nav></div></header>
+<main class="wrap">
+  <header class="hero">
+    <h1>Câu hỏi hay gặp</h1>
+    <p>Các câu hỏi Speaking và Writing hay ra trong đề Aptis General. Mỗi câu có bài mẫu ngắn, dễ học, bấm 🔊 để nghe. Đừng học thuộc nguyên văn: đổi chi tiết cho đúng với bản thân em.</p>
+  </header>
+  <nav class="toc" id="toc" aria-label="Các phần"></nav>
+  <div id="bank"></div>
+  <p class="src">Câu hỏi được gom từ tài liệu ôn thi học viên chia sẻ; bài mẫu do Minto English viết lại. Đây không phải đề chính thức của Hội đồng Anh.</p>
+</main>
+<script src="data/cau-hoi.js?v=1"></script>
+<script>
+(function(){
+  var B=window.APTIS_BANK||[], esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  document.getElementById('toc').innerHTML=B.map(function(s){return '<a href="#'+s.id+'">'+esc(s.title.split(' · ')[0])+'</a>'}).join('');
+  document.getElementById('bank').innerHTML=B.map(function(s){
+    var wr=s.id.indexOf('wr')===0;
+    return '<section class="sec" id="'+s.id+'"><h2>'+esc(s.title)+'</h2><div class="tip">💡 '+esc(s.tip)+'</div>'+
+      '<div class="tools"><button type="button" class="say" data-all="'+s.id+'" data-on="0">Mở hết bài mẫu</button></div>'+
+      s.qs.map(function(q,i){var w=q[1].split(/\s+/).length;return '<details class="qa"><summary><span class="n">'+(i+1)+'</span><span class="t" lang="en">'+esc(q[0])+'</span><span class="ar" aria-hidden="true">›</span></summary><div class="a"><p lang="en">'+esc(q[1])+'</p>'+
+        '<button type="button" class="say" data-say="'+esc(q[0])+'">🔊 Nghe câu hỏi</button> <button type="button" class="say" data-say="'+esc(q[1])+'">🔊 Nghe bài mẫu</button>'+(wr?' <span class="wc">'+w+' từ</span>':'')+'</div></details>'}).join('')+'</section>';
+  }).join('');
+  var voice=null;function pick(){var v=(window.speechSynthesis&&speechSynthesis.getVoices())||[];voice=v.filter(function(x){return /^en-GB/i.test(x.lang)})[0]||v.filter(function(x){return /^en/i.test(x.lang)})[0]||null}
+  if(window.speechSynthesis){pick();speechSynthesis.onvoiceschanged=pick}
+  document.getElementById('bank').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.all){var sec=document.getElementById(b.dataset.all),on=b.dataset.on!=='1';sec.querySelectorAll('details').forEach(function(d){d.open=on});b.dataset.on=on?'1':'0';b.textContent=on?'Thu gọn hết':'Mở hết bài mẫu';return}
+    if(b.dataset.say&&window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='en-GB';if(voice)u.voice=voice;u.rate=.9;speechSynthesis.speak(u)}
+  });
+})();
+</script>
+</body></html>
